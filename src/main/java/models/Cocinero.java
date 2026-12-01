@@ -3,19 +3,22 @@ package models;
 import java.util.concurrent.Semaphore;
 
 public class Cocinero implements Runnable {
-	public Semaphore semaforo;
+	public Semaphore semaforoCocinero;
+	public Semaphore semaforoCliente;
 
-	public Cocinero(Semaphore semaforo) {
-		this.semaforo = semaforo;
+	public Cocinero(Semaphore semaforoCocinero, Semaphore semaforoCliente) {
+		this.semaforoCocinero = semaforoCocinero;
+		this.semaforoCliente = semaforoCliente;
 	}
 
 	public void cocinar() {
 		try {
-			for (int i = 0; i < 3; i++) {
+			while (true) {
+				this.semaforoCliente.acquire();
 				System.out.println("Empezando a cocinar");
-				Thread.currentThread().sleep(4000);
+				Thread.currentThread().sleep(2000);
 				System.out.println("Plato cocinado");
-				this.semaforo.release(2);
+				this.semaforoCocinero.release(1);
 			}
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
