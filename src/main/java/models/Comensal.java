@@ -15,7 +15,7 @@ public class Comensal implements Runnable {
 
 		try {
 			for (int i = 0; i < 4; i++) {
-				System.out.println("Empiezo a comer " + this.nombreHilo + ", plato " + i);
+				System.out.println("Empiezo a comer " + this.nombreHilo + ", su plato numero " + i);
 				Thread.currentThread().sleep(3000);
 				bandeja.quitoPlato();
 			}

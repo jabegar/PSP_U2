@@ -26,7 +26,7 @@ public class Bandeja {
 			wait();
 		}
 		String plato = this.platos.remove(0);
-		System.out.println("Se ha comido el plato " + plato);
+		System.out.println("Se ha comido el " + plato);
 		notifyAll();
 	}
 }

@@ -17,13 +17,6 @@ public class BandejaController {
 		
 		Thread cocinero1 = new Thread(cocinerobase);
 		hilos.add(cocinero1);
-		Thread cocinero2 = new Thread(cocinerobase);
-		hilos.add(cocinero2);
-		Thread cocinero3 = new Thread(cocinerobase);
-		hilos.add(cocinero3);
-		Thread cocinero4 = new Thread(cocinerobase);
-		hilos.add(cocinero4);
-
 		
 		Thread comensal1 = new Thread(new Comensal(bandeja, "Jesus"));
 		hilos.add(comensal1);
